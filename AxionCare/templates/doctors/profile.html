@@ -1,0 +1,168 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load time_filters %}
+
+{% block title %}
+    {{ doctor.get_full_name }} - Doctor Profile
+{% endblock %}
+
+{% block content %}
+
+<!-- Breadcrumb -->
+<div class="breadcrumb-bar">
+    <div class="container-fluid">
+        <div class="row align-items-center">
+            <div class="col-md-12">
+                <h2 class="breadcrumb-title">Doctor Profile</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Page Content -->
+<div class="content">
+    <div class="container-fluid px-4">
+
+        <!-- 🔥 DOCTOR HEADER -->
+        <div class="card shadow-sm border-0 p-4 mb-4 w-100">
+            <div class="row align-items-center">
+
+                <!-- IMAGE -->
+                <div class="col-md-2 text-center">
+                    <img src="{{ doctor.profile.image }}" 
+                         class="doctor-profile-img"
+                         alt="">
+                </div>
+
+                <!-- INFO -->
+                <div class="col-md-7">
+                    <h4 class="mb-1">
+                        Dr. {{ doctor.get_full_name }}
+                        <span class="text-success">✔</span>
+                    </h4>
+
+                    <p class="text-muted mb-1">{{ doctor.profile.specialization }}</p>
+
+                    <p class="mb-1">
+                        <i class="fas fa-map-marker-alt"></i>
+                        {{ doctor.profile.city }}, {{ doctor.profile.state }}
+                    </p>
+
+                    <h5 class="text-primary mt-2">
+                        ₹{{ doctor.profile.price_per_consultation }}
+                        <span class="text-muted small">/ consultation</span>
+                    </h5>
+                </div>
+
+                <!-- BUTTON -->
+                <div class="col-md-3 text-md-end text-center mt-3 mt-md-0">
+                    <a href="{% url 'bookings:doctor-booking-view' doctor.username %}"
+                       class="btn btn-primary px-4 py-2">
+                        Book Appointment
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 🔥 TABS -->
+        <div class="card border-0 shadow-sm p-3">
+            
+            <ul class="nav nav-tabs custom-tabs mb-4">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#doc_overview" data-toggle="tab">Overview</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#doc_business_hours" data-toggle="tab">Business Hours</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#doc_reviews" data-toggle="tab">Reviews</a>
+                </li>
+            </ul>
+
+            <div class="tab-content">
+
+                <!-- OVERVIEW -->
+                <div class="tab-pane fade show active" id="doc_overview">
+                    <div class="row m-0">
+                        <div class="col-12">
+
+                            <div class="card border-0 shadow-sm p-4 mb-4 w-100">
+                                <h5>About Me</h5>
+                                <p>{{ doctor.profile.about }}</p>
+                            </div>
+
+                            
+
+                            <div class="card border-0 shadow-sm p-4 mb-4 w-100">
+                                <h5>Work & Experience</h5>
+                                <ul>
+                                    {% for experience in doctor.experiences.all %}
+                                        <li>
+                                            {{ experience.designation }} at {{ experience.institution }}
+                                            ({{ experience.from_year }} - 
+                                            {% if experience.to_year %}{{ experience.to_year }}{% else %}Present{% endif %})
+                                        </li>
+                                    {% empty %}
+                                        <li>No experience information available.</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+
+                            <div class="card border-0 shadow-sm p-4 mb-4 w-100">
+                                <h5>Specialization</h5>
+                                <p>{{ doctor.profile.specialization }}</p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BUSINESS HOURS -->
+                <div class="tab-pane fade" id="doc_business_hours">
+                    <div class="card border-0 shadow-sm p-4 w-100">
+                        {% for day, schedule in business_hours.items %}
+                            <div class="d-flex justify-content-between border-bottom py-2">
+                                <strong>{{ day }}</strong>
+                                <div>
+                                    {% if schedule %}
+                                        {% for slot in schedule %}
+                                            <span>{{ slot.start|time_12hr }} - {{ slot.end|time_12hr }}</span><br>
+                                        {% endfor %}
+                                    {% else %}
+                                        <span class="text-danger">Closed</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- REVIEWS -->
+                <div class="tab-pane fade" id="doc_reviews">
+                    <div class="card border-0 shadow-sm p-4 w-100">
+                        <h5 class="mb-3">Reviews</h5>
+
+                        {% for review in doctor.reviews_received.all %}
+                            <div class="border-bottom mb-3 pb-2">
+                                <strong>{{ review.patient.get_full_name }}</strong>
+                                <div>
+                                    {% for i in "12345"|make_list %}
+                                        <i class="fas fa-star {% if forloop.counter <= review.rating %}text-warning{% endif %}"></i>
+                                    {% endfor %}
+                                </div>
+                                <p class="mt-2">{{ review.review }}</p>
+                            </div>
+                        {% empty %}
+                            <p class="text-muted">No reviews yet.</p>
+                        {% endfor %}
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

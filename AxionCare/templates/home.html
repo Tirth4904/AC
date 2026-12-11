@@ -1,0 +1,307 @@
+{% extends 'base.html' %} 
+{% load static %} 
+{% block title %} Home {% endblock%}
+{% block content %}
+
+<!-- Home Banner -->
+<section class="section section-search">
+  <div class="container-fluid">
+    <div class="banner-wrapper">
+      <div class="banner-header text-center">
+        <h1>Search and book consultations with experienced doctors</h1>
+        <p>
+          Access reliable doctors near you for efficient and quality medical care
+        </p>
+      </div>
+
+      <!-- Search -->
+      <div class="search-box">
+        <form action="{% url 'doctors:list' %}" method="get">
+          <div class="form-group search-location">
+            <input
+              type="text"
+              name="location"
+              class="form-control"
+              placeholder="Enter City or Division"
+            />
+            <span class="form-text">Find doctors in near your area</span>
+          </div>
+          <div class="form-group search-info">
+            <input
+              type="text"
+              name="q"
+              class="form-control"
+              placeholder="Search by Doctor Name, Specialization, or Symptoms"
+            />
+            <span class="form-text"
+              >e.g. Cardiologist, Heart Conditions</span
+            >
+          </div>
+          <button type="submit" class="btn btn-primary search-btn">
+            <i class="fas fa-search"></i> <span>Search</span>
+          </button>
+        </form>
+      </div>
+      <!-- /Search -->
+    </div>
+  </div>
+</section>
+<!-- /Home Banner -->
+
+<!-- Clinic and Specialities -->
+<section class="section section-specialities">
+  <div class="container-fluid">
+    <div class="section-header text-center">
+      <h2>Medical Specialities</h2>
+      <p class="sub-title">
+        Discover specialized doctors across various medical fields tailored to your specific health needs
+      </p>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-md-9">
+        <!-- Slider -->
+        <div class="specialities-slider slider">
+          <!-- Slider Item -->
+          <div class="speicality-item text-center">
+            <div class="speicality-img">
+              <img
+                src="{% static 'assets/img/specialities/specialities-01.png' %}"
+                class="img-fluid"
+                alt="Cardiology"
+              />
+              <span><i class="fa fa-circle" aria-hidden="true"></i></span>
+            </div>
+            <p>Cardiology</p>
+          </div>
+          <!-- /Slider Item -->
+
+          <!-- Slider Item -->
+          <div class="speicality-item text-center">
+            <div class="speicality-img">
+              <img
+                src="{% static 'assets/img/specialities/specialities-02.png' %}"
+                class="img-fluid"
+                alt="Neurology"
+              />
+              <span><i class="fa fa-circle" aria-hidden="true"></i></span>
+            </div>
+            <p>Neurology</p>
+          </div>
+          <!-- /Slider Item -->
+
+          <!-- Slider Item -->
+          <div class="speicality-item text-center">
+            <div class="speicality-img">
+              <img
+                src="{% static 'assets/img/specialities/specialities-03.png' %}"
+                class="img-fluid"
+                alt="Orthopedics"
+              />
+              <span><i class="fa fa-circle" aria-hidden="true"></i></span>
+            </div>
+            <p>Orthopedics</p>
+          </div>
+          <!-- /Slider Item -->
+
+          <!-- Slider Item -->
+          <div class="speicality-item text-center">
+            <div class="speicality-img">
+              <img
+                src="{% static 'assets/img/specialities/specialities-04.png' %}"
+                class="img-fluid"
+                alt="Pediatrics"
+              />
+              <span><i class="fa fa-circle" aria-hidden="true"></i></span>
+            </div>
+            <p>Pediatrics</p>
+          </div>
+          <!-- /Slider Item -->
+
+          <!-- Slider Item -->
+          <div class="speicality-item text-center">
+            <div class="speicality-img">
+              <img
+                src="{% static 'assets/img/specialities/specialities-05.png' %}"
+                class="img-fluid"
+                alt="Dentistry"
+              />
+              <span><i class="fa fa-circle" aria-hidden="true"></i></span>
+            </div>
+            <p>Dentistry</p>
+          </div>
+          <!-- /Slider Item -->
+        </div>
+        <!-- /Slider -->
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Clinic and Specialities -->
+
+<!-- Popular Section -->
+<section class="section section-doctor py-5">
+  <div class="container-fluid">
+    <div class="row align-items-center">
+
+      <!-- LEFT CONTENT -->
+      <div class="col-lg-4 mb-4 mb-lg-0">
+        <div class="section-header">
+          <h2 class="fw-bold">Find the Right Doctor, Instantly</h2>
+          <p class="text-muted">
+            Book appointments with verified specialists across India.
+            Simple, fast, and designed for your convenience.
+          </p>
+        </div>
+
+        <div class="about-content mt-3">
+          <a href="{% url 'doctors:list' %}" class="btn btn-primary btn-lg mt-2">
+            Browse All Doctors
+          </a>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDE SLIDER -->
+      <div class="col-lg-8">
+        <div class="doctor-slider slider">
+
+          {% for doctor in doctors %}
+          <div class="profile-widget modern-card">
+
+            <!-- IMAGE -->
+            <div class="doc-img text-center">
+              <a href="{% url 'doctors:doctor-profile' doctor.username %}">
+                <img
+                  class="doctor-profile-img"
+                  alt="Doctor Image"
+                  src="{{ doctor.profile.image }}"
+                />
+              </a>
+            </div>
+
+            <!-- CONTENT -->
+            <div class="pro-content text-center">
+
+              <!-- NAME -->
+              <h5 class="mb-1">
+                Dr. {{ doctor.get_full_name }}
+                <span class="verified">✔</span>
+              </h5>
+
+              <!-- SPECIALIZATION -->
+              <p class="text-muted small mb-2">
+                {{ doctor.profile.specialization }}
+              </p>
+
+              <!-- LOCATION -->
+              <p class="small text-muted mb-2">
+                <i class="fas fa-map-marker-alt"></i>
+                {{ doctor.profile.city }}, {{ doctor.profile.country }}
+              </p>
+
+              <!-- PRICE -->
+              <h6 class="text-primary mb-3">
+                ₹{{ doctor.profile.price_per_consultation }}
+                <span class="text-muted small">/ consultation</span>
+              </h6>
+
+              <!-- BUTTONS -->
+              <div class="d-flex justify-content-center mt-2" style="gap: 8px;" >
+                <a
+                  href="{% url 'doctors:doctor-profile' doctor.username %}"
+                  class="btn btn-outline-primary btn-sm me-2 px-3"
+                  style="min-width: 120px;" >
+                  View Profile
+                </a>
+
+                <a
+                  href="{% url 'bookings:doctor-booking-view' doctor.username %}"
+                  class="btn btn-primary btn-sm px-3"
+                  style="min-width: 120px;" >
+                  Book Now
+                </a>
+            </div>
+
+            </div>
+          </div>
+          {% endfor %}
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- /Popular Section -->
+
+<!-- Features Section -->
+<section class="section section-features">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-4 features-img">
+        <img
+          src="{% static 'assets/img/features/feature.png' %}"
+          class="img-fluid"
+          alt="Feature"
+        />
+      </div>
+      <div class="col-md-8">
+        <div class="section-header">
+          <h2 class="mt-2">Why choose AxionCare?</h2>
+          <p>
+            We provide comprehensive healthcare solutions with a focus on
+            quality and accessibility
+          </p>
+        </div>
+        <div class="features-slider slider">
+          <div class="feature-item text-center">
+            <img
+              src="{% static 'assets/img/features/feature-01.jpg' %}"
+              class="img-fluid"
+              alt="Verified Doctors"
+            />
+            <p>Verified Doctors</p>
+          </div>
+
+          <div class="feature-item text-center">
+            <img
+              src="{% static 'assets/img/features/feature-02.jpg' %}"
+              class="img-fluid"
+              alt="Easy Booking"
+            />
+            <p>Easy Booking</p>
+          </div>
+
+          <div class="feature-item text-center">
+            <img
+              src="{% static 'assets/img/features/feature-03.jpg' %}"
+              class="img-fluid"
+              alt="Digital Records"
+            />
+            <p>Digital Records</p>
+          </div>
+
+          <div class="feature-item text-center">
+            <img
+              src="{% static 'assets/img/features/feature-04.jpg' %}"
+              class="img-fluid"
+              alt="Instant Access"
+            />
+            <p>Instant Access</p>
+          </div>
+
+          <div class="feature-item text-center">
+            <img
+              src="{% static 'assets/img/features/feature-05.jpg' %}"
+              class="img-fluid"
+              alt="Secure Platform"
+            />
+            <p>Secure Platform</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- /Features Section -->
+
+{% endblock %}

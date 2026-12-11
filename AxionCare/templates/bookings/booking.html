@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load booking_tags %}
+
+{% block title %}Book Appointment with Dr. {{ doctor.get_full_name }}{% endblock %}
+
+{% block content %}
+
+<div class="content">
+    <div class="container">
+
+        <!-- DOCTOR CARD -->
+        <div class="card shadow-sm border-0 mb-4 p-3">
+            <div class="d-flex align-items-center">
+                <img src="{{ doctor.profile.image }}" class="doctor-avatar me-3">
+
+                <div>
+                    <h4 class="mb-1">Dr. {{ doctor.get_full_name }}</h4>
+                    <p class="text-muted mb-1">{{ doctor.profile.specialization }}</p>
+
+                    <p class="mb-0 text-muted">
+                        <i class="fas fa-map-marker-alt"></i>
+                        {{ doctor.profile.city }}, {{ doctor.profile.state }}
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCHEDULE -->
+        <div class="card shadow-sm border-0 p-3">
+
+            <!-- DAYS -->
+            <div class="day-scroll mb-3">
+                {% for date in week_dates %}
+                <div class="day-box {% if date.full_date == selected_date %}active{% endif %}"
+                     data-date="{{ date.full_date }}">
+                    <div>{{ date.day }}</div>
+                    <small>{{ date.day_num }} {{ date.month }}</small>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- TIME SLOTS -->
+            <div class="time-grid">
+
+                {% for date in week_dates %}
+                <div class="day-slots"
+                     data-date="{{ date.full_date }}"
+                     {% if date.full_date != selected_date %}style="display:none"{% endif %}>
+
+                    {% for slot in schedule|get_item:date.full_date %}
+                    <button 
+                        class="time-btn {% if slot.is_booked %}disabled{% endif %}"
+                        data-date="{{ date.full_date }}"
+                        data-time="{{ slot.time|time:'H:i' }}"
+                        {% if slot.is_booked %}disabled{% endif %}>
+                        {{ slot.formatted_time }}
+                    </button>
+                    {% empty %}
+                    <p class="text-muted">No slots available</p>
+                    {% endfor %}
+
+                </div>
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        <!-- SUBMIT -->
+        <form method="POST" action="{% url 'bookings:create-booking' doctor.username %}" id="booking-form">
+            {% csrf_token %}
+
+            <input type="hidden" name="selected_date" id="selected_date">
+            <input type="hidden" name="selected_time" id="selected_time">
+
+            <div class="text-end mt-4">
+                <button type="submit" class="btn btn-primary px-4 py-2" disabled id="submitBtn">
+                    Proceed to Book
+                </button>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+    const dayBoxes = document.querySelectorAll('.day-box');
+    const daySlots = document.querySelectorAll('.day-slots');
+    const slots = document.querySelectorAll('.time-btn');
+
+    const submitBtn = document.getElementById('submitBtn');
+    const selectedDateInput = document.getElementById('selected_date');
+    const selectedTimeInput = document.getElementById('selected_time');
+
+    // DAY CLICK
+    dayBoxes.forEach(day => {
+        day.addEventListener('click', function() {
+
+            const selectedDate = this.dataset.date;
+
+            dayBoxes.forEach(d => d.classList.remove('active'));
+            this.classList.add('active');
+
+            daySlots.forEach(slot => {
+                if (slot.dataset.date === selectedDate) {
+                    slot.style.display = 'block';
+                } else {
+                    slot.style.display = 'none';
+                }
+            });
+
+            slots.forEach(s => s.classList.remove('active'));
+            submitBtn.disabled = true;
+        });
+    });
+
+    // SLOT CLICK
+    slots.forEach(slot => {
+        slot.addEventListener('click', function() {
+
+            if (this.classList.contains('disabled')) return;
+
+            slots.forEach(s => s.classList.remove('active'));
+            this.classList.add('active');
+
+            selectedDateInput.value = this.dataset.date;
+            selectedTimeInput.value = this.dataset.time;
+
+            submitBtn.disabled = false;
+        });
+    });
+
+});
+</script>
+{% endblock %}

@@ -1,0 +1,279 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Appointment Details
+{% endblock %}
+
+{% block content %}
+<div class="content appointment-page">
+  <div class="container">
+    <div class="row g-4">
+
+      <!-- Patient Info -->
+      <div class="col-lg-7">
+        <div class="card custom-card">
+          <div class="card-body">
+
+            <div class="booking-doc-info d-flex align-items-center">
+              <div class="booking-doc-img">
+                <img src="{{ appointment.patient.profile.image }}" alt="Patient Image">
+              </div>
+
+              <div class="booking-info ms-3">
+                <h4 class="mb-1">{{ appointment.patient.get_full_name }}</h4>
+
+                <div class="patient-details">
+                  {% if appointment.patient.profile.phone %}
+                  <p><i class="fas fa-phone"></i> {{ appointment.patient.profile.phone }}</p>
+                  {% endif %}
+
+                  {% if appointment.patient.email %}
+                  <p><i class="fas fa-envelope"></i> {{ appointment.patient.email }}</p>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+
+            <hr>
+
+            <!-- Patient Info Grid -->
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="info-card">
+                  <span>Age</span>
+                  <h6>{{ appointment.patient.profile.age|default:"Not specified"}} years</h6>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="info-card">
+                  <span>Gender</span>
+                  <h6>{{ appointment.patient.profile.gender|title|default:"Not specified" }}</h6>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="info-card">
+                  <span>Blood Group</span>
+                  <h6>{{ appointment.patient.profile.blood_group|default:"Not specified" }}</h6>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="info-card">
+                  <span>Total Visits</span>
+                  <h6>{{ total_visits }}</h6>
+                </div>
+              </div>
+            </div>
+
+            {% if appointment.patient.profile.medical_conditions or appointment.patient.profile.allergies %}
+            <div class="medical-box mt-4">
+              
+              {% if appointment.patient.profile.medical_conditions %}
+              <div class="mb-3">
+                <h6>Medical Conditions</h6>
+                <p>{{ appointment.patient.profile.medical_conditions }}</p>
+              </div>
+              {% endif %}
+
+              {% if appointment.patient.profile.allergies %}
+              <div>
+                <h6>Allergies</h6>
+                <p>{{ appointment.patient.profile.allergies }}</p>
+              </div>
+              {% endif %}
+
+            </div>
+            {% endif %}
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Appointment Info -->
+      <div class="col-lg-5">
+
+        <div class="card custom-card">
+          <div class="card-body">
+
+            <h5 class="section-title">Appointment Info</h5>
+
+            <div class="info-row">
+              <span>Date & Time</span>
+              <strong>{{ appointment.appointment_date }} | {{ appointment.appointment_time|time:"h:i A" }}</strong>
+            </div>
+
+            <div class="info-row">
+              <span>Status</span>
+              <span class="badge status-badge {{ appointment.status }}">
+                {{ appointment.status|title }}
+              </span>
+            </div>
+
+            <div class="info-row">
+              <span>Consulting Fee</span>
+              <strong>₹{{ appointment.doctor.profile.price_per_consultation }}</strong>
+            </div>
+
+            <!-- Actions -->
+            {% if appointment.status == 'pending' %}
+            <div class="action-buttons mt-3">
+              <form method="post" action="{% url 'doctors:appointment-action' appointment.pk 'accept' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-success w-100 mb-2">Accept</button>
+              </form>
+
+              <form method="post" action="{% url 'doctors:appointment-action' appointment.pk 'cancel' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-danger w-100">Cancel</button>
+              </form>
+            </div>
+            {% endif %}
+
+            {% if appointment.status == 'confirmed' %}
+            <div class="mt-3">
+              <form method="post" action="{% url 'doctors:appointment-action' appointment.pk 'completed' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-primary w-100">Mark Completed</button>
+              </form>
+            </div>
+            {% endif %}
+
+          </div>
+        </div>
+
+        <!-- History -->
+        {% if patient_history %}
+        <div class="card custom-card mt-4">
+          <div class="card-body">
+            <h5 class="section-title">Previous Visits</h5>
+
+            <table class="table modern-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Time</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {% for visit in patient_history %}
+                <tr>
+                  <td>{{ visit.appointment_date }}</td>
+                  <td>{{ visit.appointment_time|time:"h:i A" }}</td>
+                  <td>
+                    <span class="badge status-badge {{ visit.status }}">
+                      {{ visit.status|title }}
+                    </span>
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+
+          </div>
+        </div>
+        {% endif %}
+
+      </div>
+    </div>
+  </div>
+</div>
+
+{% block extra_css %}
+<style>
+  .appointment-page {
+    background: #f5f7fb;
+    padding: 30px 0;
+  }
+  .custom-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  }
+  .booking-doc-img img {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .patient-details p {
+    margin: 0;
+    font-size: 14px;
+    color: #6c757d;
+  }
+  .section-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 15px;
+  }
+  .info-card {
+    background: #f9fafc;
+    padding: 12px 15px;
+    border-radius: 8px;
+  }
+  .info-card span {
+    font-size: 13px;
+    color: #888;
+  }
+  .info-card h6 {
+    margin: 5px 0 0;
+    font-weight: 600;
+  }
+  .medical-box {
+    background: #f1f5f9;
+    padding: 15px;
+    border-radius: 10px;
+  }
+
+  .medical-box h6 {
+    font-weight: 600;
+  }
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 14px;
+  }
+  .status-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+  }
+  .status-badge.confirmed {
+    background: #d1f7e3;
+    color: #1ca97c;
+  }
+  .status-badge.pending {
+    background: #fff4d6;
+    color: #e6a700;
+  }
+
+  .status-badge.cancelled {
+    background: #ffe0e0;
+    color: #d63031;
+  }
+
+  .status-badge.completed {
+    background: #d6ecff;
+    color: #0984e3;
+  }
+  .btn {
+    border-radius: 8px;
+    font-weight: 500;
+  }
+  .modern-table thead {
+    background: #f1f3f5;
+  }
+  .modern-table th {
+    font-size: 13px;
+  }
+  .modern-table td {
+    vertical-align: middle;
+  }
+</style>
+{% endblock %} 
+{% endblock %} 

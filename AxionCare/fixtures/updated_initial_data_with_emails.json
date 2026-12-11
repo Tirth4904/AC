@@ -1,0 +1,977 @@
+[
+  {
+    "model": "accounts.user",
+    "pk": 1,
+    "fields": {
+      "password": "pbkdf2_sha256$260000$HQyGxzxfOxv6nLKI8zF$w9Nmz1Rxm1fPY1HzJ2MU7MgKBfTJ1RfF3q9M1wJvXvQ=",
+      "username": "doctor1",
+      "email": "rohit.joshi1@example.com",
+      "first_name": "Rohit",
+      "last_name": "Joshi",
+      "role": "doctor",
+      "is_active": true,
+      "date_joined": "2023-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "accounts.profile",
+    "pk": 1,
+    "fields": {
+      "user": 1,
+      "phone": "+919876500001",
+      "dob": "1986-10-03",
+      "about": "MBBS from King George's Medical University Lucknow. 13 years of experience in Ophthalmologist.",
+      "specialization": "Ophthalmologist",
+      "gender": "male",
+      "address": "Flat 31, Sector 3",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "postal_code": "302001",
+      "country": "India",
+      "price_per_consultation": 1090,
+      "is_available": true
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 2,
+    "fields": {
+      "password": "pbkdf2_sha256$260000$HQyGxzxfOxv6nLKI8zF$w9Nmz1Rxm1fPY1HzJ2MU7MgKBfTJ1RfF3q9M1wJvXvQ=",
+      "username": "doctor2",
+      "email": "manish.patel2@example.com",
+      "first_name": "Manish",
+      "last_name": "Patel",
+      "role": "doctor",
+      "is_active": true,
+      "date_joined": "2023-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "accounts.profile",
+    "pk": 2,
+    "fields": {
+      "user": 2,
+      "phone": "+919876500002",
+      "dob": "1969-11-08",
+      "about": "MBBS from Grant Medical College Mumbai. 20 years of experience in Ophthalmologist.",
+      "specialization": "Ophthalmologist",
+      "gender": "male",
+      "address": "Flat 84, Sector 24",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "postal_code": "380015",
+      "country": "India",
+      "price_per_consultation": 1295,
+      "is_available": true
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 3,
+    "fields": {
+      "password": "pbkdf2_sha256$260000$HQyGxzxfOxv6nLKI8zF$w9Nmz1Rxm1fPY1HzJ2MU7MgKBfTJ1RfF3q9M1wJvXvQ=",
+      "username": "doctor3",
+      "email": "rohit.kapoor3@example.com",
+      "first_name": "Rohit",
+      "last_name": "Kapoor",
+      "role": "doctor",
+      "is_active": true,
+      "date_joined": "2023-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "accounts.profile",
+    "pk": 3,
+    "fields": {
+      "user": 3,
+      "phone": "+919876500003",
+      "dob": "1985-11-19",
+      "about": "MBBS from AIIMS New Delhi. 10 years of experience in Gynecologist.",
+      "specialization": "Gynecologist",
+      "gender": "male",
+      "address": "Flat 50, Sector 25",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "postal_code": "600040",
+      "country": "India",
+      "price_per_consultation": 1537,
+      "is_available": true
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 4,
+    "fields": {
+      "password": "pbkdf2_sha256$260000$HQyGxzxfOxv6nLKI8zF$w9Nmz1Rxm1fPY1HzJ2MU7MgKBfTJ1RfF3q9M1wJvXvQ=",
+      "username": "doctor4",
+      "email": "meera.iyer4@example.com",
+      "first_name": "Meera",
+      "last_name": "Iyer",
+      "role": "doctor",
+      "is_active": true,
+      "date_joined": "2023-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "accounts.profile",
+    "pk": 4,
+    "fields": {
+      "user": 4,
+      "phone": "+919876500004",
+      "dob": "1981-11-04",
+      "about": "MBBS from King George's Medical University Lucknow. 10 years of experience in Orthopedic Surgeon.",
+      "specialization": "Orthopedic Surgeon",
+      "gender": "female",
+      "address": "Flat 96, Sector 15",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "postal_code": "380015",
+      "country": "India",
+      "price_per_consultation": 759,
+      "is_available": true
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 5,
+    "fields": {
+      "password": "pbkdf2_sha256$260000$HQyGxzxfOxv6nLKI8zF$w9Nmz1Rxm1fPY1HzJ2MU7MgKBfTJ1RfF3q9M1wJvXvQ=",
+      "username": "doctor5",
+      "email": "sneha.verma5@example.com",
+      "first_name": "Sneha",
+      "last_name": "Verma",
+      "role": "doctor",
+      "is_active": true,
+      "date_joined": "2023-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "accounts.profile",
+    "pk": 5,
+    "fields": {
+      "user": 5,
+      "phone": "+919876500005",
+      "dob": "1966-05-08",
+      "about": "MBBS from King George's Medical University Lucknow. 20 years of experience in Neurologist.",
+      "specialization": "Neurologist",
+      "gender": "female",
+      "address": "Flat 77, Sector 20",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "postal_code": "380015",
+      "country": "India",
+      "price_per_consultation": 634,
+      "is_available": true
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 6,
+    "fields": {
+      "password": "pbkdf2_sha256$260000$HQyGxzxfOxv6nLKI8zF$w9Nmz1Rxm1fPY1HzJ2MU7MgKBfTJ1RfF3q9M1wJvXvQ=",
+      "username": "doctor6",
+      "email": "sneha.singh6@example.com",
+      "first_name": "Sneha",
+      "last_name": "Singh",
+      "role": "doctor",
+      "is_active": true,
+      "date_joined": "2023-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "accounts.profile",
+    "pk": 6,
+    "fields": {
+      "user": 6,
+      "phone": "+919876500006",
+      "dob": "1966-10-06",
+      "about": "MBBS from Grant Medical College Mumbai. 9 years of experience in Dermatologist.",
+      "specialization": "Dermatologist",
+      "gender": "female",
+      "address": "Flat 54, Sector 1",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "postal_code": "600040",
+      "country": "India",
+      "price_per_consultation": 800,
+      "is_available": true
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 7,
+    "fields": {
+      "password": "pbkdf2_sha256$260000$HQyGxzxfOxv6nLKI8zF$w9Nmz1Rxm1fPY1HzJ2MU7MgKBfTJ1RfF3q9M1wJvXvQ=",
+      "username": "doctor7",
+      "email": "neha.gupta7@example.com",
+      "first_name": "Neha",
+      "last_name": "Gupta",
+      "role": "doctor",
+      "is_active": true,
+      "date_joined": "2023-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "accounts.profile",
+    "pk": 7,
+    "fields": {
+      "user": 7,
+      "phone": "+919876500007",
+      "dob": "1979-05-04",
+      "about": "MBBS from King George's Medical University Lucknow. 16 years of experience in Orthopedic Surgeon.",
+      "specialization": "Orthopedic Surgeon",
+      "gender": "female",
+      "address": "Flat 62, Sector 14",
+      "city": "Lucknow",
+      "state": "Uttar Pradesh",
+      "postal_code": "226001",
+      "country": "India",
+      "price_per_consultation": 1784,
+      "is_available": true
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 8,
+    "fields": {
+      "password": "pbkdf2_sha256$260000$HQyGxzxfOxv6nLKI8zF$w9Nmz1Rxm1fPY1HzJ2MU7MgKBfTJ1RfF3q9M1wJvXvQ=",
+      "username": "doctor8",
+      "email": "karan.patel8@example.com",
+      "first_name": "Karan",
+      "last_name": "Patel",
+      "role": "doctor",
+      "is_active": true,
+      "date_joined": "2023-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "accounts.profile",
+    "pk": 8,
+    "fields": {
+      "user": 8,
+      "phone": "+919876500008",
+      "dob": "1962-09-12",
+      "about": "MBBS from Madras Medical College Chennai. 19 years of experience in Neurologist.",
+      "specialization": "Neurologist",
+      "gender": "male",
+      "address": "Flat 16, Sector 9",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "postal_code": "380015",
+      "country": "India",
+      "price_per_consultation": 739,
+      "is_available": true
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 9,
+    "fields": {
+      "password": "pbkdf2_sha256$260000$HQyGxzxfOxv6nLKI8zF$w9Nmz1Rxm1fPY1HzJ2MU7MgKBfTJ1RfF3q9M1wJvXvQ=",
+      "username": "doctor9",
+      "email": "manish.reddy9@example.com",
+      "first_name": "Manish",
+      "last_name": "Reddy",
+      "role": "doctor",
+      "is_active": true,
+      "date_joined": "2023-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "accounts.profile",
+    "pk": 9,
+    "fields": {
+      "user": 9,
+      "phone": "+919876500009",
+      "dob": "1979-10-13",
+      "about": "MBBS from Christian Medical College Vellore. 12 years of experience in Orthopedic Surgeon.",
+      "specialization": "Orthopedic Surgeon",
+      "gender": "male",
+      "address": "Flat 28, Sector 2",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "postal_code": "400058",
+      "country": "India",
+      "price_per_consultation": 1411,
+      "is_available": true
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 10,
+    "fields": {
+      "password": "pbkdf2_sha256$260000$HQyGxzxfOxv6nLKI8zF$w9Nmz1Rxm1fPY1HzJ2MU7MgKBfTJ1RfF3q9M1wJvXvQ=",
+      "username": "doctor10",
+      "email": "rohit.sharma10@example.com",
+      "first_name": "Rohit",
+      "last_name": "Sharma",
+      "role": "doctor",
+      "is_active": true,
+      "date_joined": "2023-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "accounts.profile",
+    "pk": 10,
+    "fields": {
+      "user": 10,
+      "phone": "+919876500010",
+      "dob": "1988-06-28",
+      "about": "MBBS from Christian Medical College Vellore. 8 years of experience in Cardiologist.",
+      "specialization": "Cardiologist",
+      "gender": "male",
+      "address": "Flat 71, Sector 20",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "postal_code": "411001",
+      "country": "India",
+      "price_per_consultation": 834,
+      "is_available": true
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 11,
+    "fields": {
+      "password": "pbkdf2_sha256$260000$HQyGxzxfOxv6nLKI8zF$w9Nmz1Rxm1fPY1HzJ2MU7MgKBfTJ1RfF3q9M1wJvXvQ=",
+      "username": "doctor11",
+      "email": "rohit.mehta11@example.com",
+      "first_name": "Rohit",
+      "last_name": "Mehta",
+      "role": "doctor",
+      "is_active": true,
+      "date_joined": "2023-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "accounts.profile",
+    "pk": 11,
+    "fields": {
+      "user": 11,
+      "phone": "+919876500011",
+      "dob": "1976-01-05",
+      "about": "MBBS from AIIMS New Delhi. 6 years of experience in Cardiologist.",
+      "specialization": "Cardiologist",
+      "gender": "male",
+      "address": "Flat 32, Sector 21",
+      "city": "Surat",
+      "state": "Gujarat",
+      "postal_code": "395007",
+      "country": "India",
+      "price_per_consultation": 1668,
+      "is_available": true
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 12,
+    "fields": {
+      "password": "pbkdf2_sha256$260000$HQyGxzxfOxv6nLKI8zF$w9Nmz1Rxm1fPY1HzJ2MU7MgKBfTJ1RfF3q9M1wJvXvQ=",
+      "username": "doctor12",
+      "email": "amit.joshi12@example.com",
+      "first_name": "Amit",
+      "last_name": "Joshi",
+      "role": "doctor",
+      "is_active": true,
+      "date_joined": "2023-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "accounts.profile",
+    "pk": 12,
+    "fields": {
+      "user": 12,
+      "phone": "+919876500012",
+      "dob": "1986-08-14",
+      "about": "MBBS from AIIMS New Delhi. 9 years of experience in Orthopedic Surgeon.",
+      "specialization": "Orthopedic Surgeon",
+      "gender": "male",
+      "address": "Flat 51, Sector 2",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "postal_code": "452001",
+      "country": "India",
+      "price_per_consultation": 1577,
+      "is_available": true
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 13,
+    "fields": {
+      "password": "pbkdf2_sha256$260000$HQyGxzxfOxv6nLKI8zF$w9Nmz1Rxm1fPY1HzJ2MU7MgKBfTJ1RfF3q9M1wJvXvQ=",
+      "username": "doctor13",
+      "email": "ananya.gupta13@example.com",
+      "first_name": "Ananya",
+      "last_name": "Gupta",
+      "role": "doctor",
+      "is_active": true,
+      "date_joined": "2023-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "accounts.profile",
+    "pk": 13,
+    "fields": {
+      "user": 13,
+      "phone": "+919876500013",
+      "dob": "1988-05-18",
+      "about": "MBBS from Grant Medical College Mumbai. 12 years of experience in ENT Specialist.",
+      "specialization": "ENT Specialist",
+      "gender": "female",
+      "address": "Flat 5, Sector 14",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "postal_code": "452001",
+      "country": "India",
+      "price_per_consultation": 1641,
+      "is_available": true
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 14,
+    "fields": {
+      "password": "pbkdf2_sha256$260000$HQyGxzxfOxv6nLKI8zF$w9Nmz1Rxm1fPY1HzJ2MU7MgKBfTJ1RfF3q9M1wJvXvQ=",
+      "username": "doctor14",
+      "email": "siddharth.iyer14@example.com",
+      "first_name": "Siddharth",
+      "last_name": "Iyer",
+      "role": "doctor",
+      "is_active": true,
+      "date_joined": "2023-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "accounts.profile",
+    "pk": 14,
+    "fields": {
+      "user": 14,
+      "phone": "+919876500014",
+      "dob": "1961-08-15",
+      "about": "MBBS from Madras Medical College Chennai. 13 years of experience in Dentist.",
+      "specialization": "Dentist",
+      "gender": "male",
+      "address": "Flat 95, Sector 1",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "postal_code": "600040",
+      "country": "India",
+      "price_per_consultation": 1230,
+      "is_available": true
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 15,
+    "fields": {
+      "password": "pbkdf2_sha256$260000$HQyGxzxfOxv6nLKI8zF$w9Nmz1Rxm1fPY1HzJ2MU7MgKBfTJ1RfF3q9M1wJvXvQ=",
+      "username": "doctor15",
+      "email": "neha.reddy15@example.com",
+      "first_name": "Neha",
+      "last_name": "Reddy",
+      "role": "doctor",
+      "is_active": true,
+      "date_joined": "2023-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "accounts.profile",
+    "pk": 15,
+    "fields": {
+      "user": 15,
+      "phone": "+919876500015",
+      "dob": "1972-06-18",
+      "about": "MBBS from King George's Medical University Lucknow. 19 years of experience in Cardiologist.",
+      "specialization": "Cardiologist",
+      "gender": "female",
+      "address": "Flat 39, Sector 17",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "postal_code": "400058",
+      "country": "India",
+      "price_per_consultation": 1531,
+      "is_available": true
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 16,
+    "fields": {
+      "password": "pbkdf2_sha256$260000$HQyGxzxfOxv6nLKI8zF$w9Nmz1Rxm1fPY1HzJ2MU7MgKBfTJ1RfF3q9M1wJvXvQ=",
+      "username": "patient1",
+      "email": "aarav.mehta16@example.com",
+      "first_name": "Aarav",
+      "last_name": "Mehta",
+      "role": "patient",
+      "is_active": true,
+      "date_joined": "2023-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "accounts.profile",
+    "pk": 16,
+    "fields": {
+      "user": 16,
+      "phone": "+919876600016",
+      "dob": "1986-02-02",
+      "gender": "male",
+      "address": "Flat 41, Sector 18",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "postal_code": "452001",
+      "country": "India",
+      "blood_group": "O-",
+      "allergies": "Drug Allergy",
+      "medical_conditions": "Asthma"
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 17,
+    "fields": {
+      "password": "pbkdf2_sha256$260000$HQyGxzxfOxv6nLKI8zF$w9Nmz1Rxm1fPY1HzJ2MU7MgKBfTJ1RfF3q9M1wJvXvQ=",
+      "username": "patient2",
+      "email": "riya.sharma17@example.com",
+      "first_name": "Riya",
+      "last_name": "Sharma",
+      "role": "patient",
+      "is_active": true,
+      "date_joined": "2023-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "accounts.profile",
+    "pk": 17,
+    "fields": {
+      "user": 17,
+      "phone": "+919876600017",
+      "dob": "1978-01-08",
+      "gender": "male",
+      "address": "Flat 70, Sector 24",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "postal_code": "302001",
+      "country": "India",
+      "blood_group": "O-",
+      "allergies": "Dust Allergy",
+      "medical_conditions": "None"
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 18,
+    "fields": {
+      "password": "pbkdf2_sha256$260000$HQyGxzxfOxv6nLKI8zF$w9Nmz1Rxm1fPY1HzJ2MU7MgKBfTJ1RfF3q9M1wJvXvQ=",
+      "username": "patient3",
+      "email": "kunal.patel18@example.com",
+      "first_name": "Kunal",
+      "last_name": "Patel",
+      "role": "patient",
+      "is_active": true,
+      "date_joined": "2023-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "accounts.profile",
+    "pk": 18,
+    "fields": {
+      "user": 18,
+      "phone": "+919876600018",
+      "dob": "1989-11-01",
+      "gender": "female",
+      "address": "Flat 13, Sector 10",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "postal_code": "110085",
+      "country": "India",
+      "blood_group": "AB-",
+      "allergies": "None",
+      "medical_conditions": "High Blood Pressure"
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 19,
+    "fields": {
+      "password": "pbkdf2_sha256$260000$HQyGxzxfOxv6nLKI8zF$w9Nmz1Rxm1fPY1HzJ2MU7MgKBfTJ1RfF3q9M1wJvXvQ=",
+      "username": "patient4",
+      "email": "sneha.verma19@example.com",
+      "first_name": "Sneha",
+      "last_name": "Verma",
+      "role": "patient",
+      "is_active": true,
+      "date_joined": "2023-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "accounts.profile",
+    "pk": 19,
+    "fields": {
+      "user": 19,
+      "phone": "+919876600019",
+      "dob": "1999-02-21",
+      "gender": "female",
+      "address": "Flat 5, Sector 9",
+      "city": "Lucknow",
+      "state": "Uttar Pradesh",
+      "postal_code": "226001",
+      "country": "India",
+      "blood_group": "AB-",
+      "allergies": "Food Allergy",
+      "medical_conditions": "None"
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 20,
+    "fields": {
+      "password": "pbkdf2_sha256$260000$HQyGxzxfOxv6nLKI8zF$w9Nmz1Rxm1fPY1HzJ2MU7MgKBfTJ1RfF3q9M1wJvXvQ=",
+      "username": "patient5",
+      "email": "arjun.desai20@example.com",
+      "first_name": "Arjun",
+      "last_name": "Desai",
+      "role": "patient",
+      "is_active": true,
+      "date_joined": "2023-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "accounts.profile",
+    "pk": 20,
+    "fields": {
+      "user": 20,
+      "phone": "+919876600020",
+      "dob": "1984-12-24",
+      "gender": "male",
+      "address": "Flat 68, Sector 21",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "postal_code": "600040",
+      "country": "India",
+      "blood_group": "O-",
+      "allergies": "Food Allergy",
+      "medical_conditions": "Asthma"
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 21,
+    "fields": {
+      "password": "pbkdf2_sha256$260000$HQyGxzxfOxv6nLKI8zF$w9Nmz1Rxm1fPY1HzJ2MU7MgKBfTJ1RfF3q9M1wJvXvQ=",
+      "username": "patient6",
+      "email": "neha.kapoor21@example.com",
+      "first_name": "Neha",
+      "last_name": "Kapoor",
+      "role": "patient",
+      "is_active": true,
+      "date_joined": "2023-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "accounts.profile",
+    "pk": 21,
+    "fields": {
+      "user": 21,
+      "phone": "+919876600021",
+      "dob": "1988-06-03",
+      "gender": "female",
+      "address": "Flat 31, Sector 16",
+      "city": "Lucknow",
+      "state": "Uttar Pradesh",
+      "postal_code": "226001",
+      "country": "India",
+      "blood_group": "AB+",
+      "allergies": "Food Allergy",
+      "medical_conditions": "Diabetes"
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 22,
+    "fields": {
+      "password": "pbkdf2_sha256$260000$HQyGxzxfOxv6nLKI8zF$w9Nmz1Rxm1fPY1HzJ2MU7MgKBfTJ1RfF3q9M1wJvXvQ=",
+      "username": "patient7",
+      "email": "rahul.singh22@example.com",
+      "first_name": "Rahul",
+      "last_name": "Singh",
+      "role": "patient",
+      "is_active": true,
+      "date_joined": "2023-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "accounts.profile",
+    "pk": 22,
+    "fields": {
+      "user": 22,
+      "phone": "+919876600022",
+      "dob": "1987-01-20",
+      "gender": "female",
+      "address": "Flat 60, Sector 18",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "postal_code": "411001",
+      "country": "India",
+      "blood_group": "A+",
+      "allergies": "Drug Allergy",
+      "medical_conditions": "Diabetes"
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 23,
+    "fields": {
+      "password": "pbkdf2_sha256$260000$HQyGxzxfOxv6nLKI8zF$w9Nmz1Rxm1fPY1HzJ2MU7MgKBfTJ1RfF3q9M1wJvXvQ=",
+      "username": "patient8",
+      "email": "priya.nair23@example.com",
+      "first_name": "Priya",
+      "last_name": "Nair",
+      "role": "patient",
+      "is_active": true,
+      "date_joined": "2023-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "accounts.profile",
+    "pk": 23,
+    "fields": {
+      "user": 23,
+      "phone": "+919876600023",
+      "dob": "1984-11-08",
+      "gender": "female",
+      "address": "Flat 63, Sector 18",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "postal_code": "302001",
+      "country": "India",
+      "blood_group": "O+",
+      "allergies": "Food Allergy",
+      "medical_conditions": "None"
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 24,
+    "fields": {
+      "password": "pbkdf2_sha256$260000$HQyGxzxfOxv6nLKI8zF$w9Nmz1Rxm1fPY1HzJ2MU7MgKBfTJ1RfF3q9M1wJvXvQ=",
+      "username": "patient9",
+      "email": "dev.shah24@example.com",
+      "first_name": "Dev",
+      "last_name": "Shah",
+      "role": "patient",
+      "is_active": true,
+      "date_joined": "2023-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "accounts.profile",
+    "pk": 24,
+    "fields": {
+      "user": 24,
+      "phone": "+919876600024",
+      "dob": "1993-04-06",
+      "gender": "female",
+      "address": "Flat 52, Sector 21",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "postal_code": "560001",
+      "country": "India",
+      "blood_group": "A+",
+      "allergies": "Drug Allergy",
+      "medical_conditions": "Diabetes"
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 25,
+    "fields": {
+      "password": "pbkdf2_sha256$260000$HQyGxzxfOxv6nLKI8zF$w9Nmz1Rxm1fPY1HzJ2MU7MgKBfTJ1RfF3q9M1wJvXvQ=",
+      "username": "patient10",
+      "email": "anjali.gupta25@example.com",
+      "first_name": "Anjali",
+      "last_name": "Gupta",
+      "role": "patient",
+      "is_active": true,
+      "date_joined": "2023-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "accounts.profile",
+    "pk": 25,
+    "fields": {
+      "user": 25,
+      "phone": "+919876600025",
+      "dob": "1972-11-24",
+      "gender": "male",
+      "address": "Flat 66, Sector 6",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "postal_code": "600040",
+      "country": "India",
+      "blood_group": "AB-",
+      "allergies": "Food Allergy",
+      "medical_conditions": "None"
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 26,
+    "fields": {
+      "password": "pbkdf2_sha256$260000$HQyGxzxfOxv6nLKI8zF$w9Nmz1Rxm1fPY1HzJ2MU7MgKBfTJ1RfF3q9M1wJvXvQ=",
+      "username": "patient11",
+      "email": "rohit.joshi26@example.com",
+      "first_name": "Rohit",
+      "last_name": "Joshi",
+      "role": "patient",
+      "is_active": true,
+      "date_joined": "2023-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "accounts.profile",
+    "pk": 26,
+    "fields": {
+      "user": 26,
+      "phone": "+919876600026",
+      "dob": "1982-04-28",
+      "gender": "female",
+      "address": "Flat 40, Sector 17",
+      "city": "Surat",
+      "state": "Gujarat",
+      "postal_code": "395007",
+      "country": "India",
+      "blood_group": "A+",
+      "allergies": "Dust Allergy",
+      "medical_conditions": "None"
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 27,
+    "fields": {
+      "password": "pbkdf2_sha256$260000$HQyGxzxfOxv6nLKI8zF$w9Nmz1Rxm1fPY1HzJ2MU7MgKBfTJ1RfF3q9M1wJvXvQ=",
+      "username": "patient12",
+      "email": "kavya.iyer27@example.com",
+      "first_name": "Kavya",
+      "last_name": "Iyer",
+      "role": "patient",
+      "is_active": true,
+      "date_joined": "2023-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "accounts.profile",
+    "pk": 27,
+    "fields": {
+      "user": 27,
+      "phone": "+919876600027",
+      "dob": "1995-05-11",
+      "gender": "male",
+      "address": "Flat 95, Sector 3",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "postal_code": "110085",
+      "country": "India",
+      "blood_group": "A+",
+      "allergies": "Food Allergy",
+      "medical_conditions": "High Blood Pressure"
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 28,
+    "fields": {
+      "password": "pbkdf2_sha256$260000$HQyGxzxfOxv6nLKI8zF$w9Nmz1Rxm1fPY1HzJ2MU7MgKBfTJ1RfF3q9M1wJvXvQ=",
+      "username": "patient13",
+      "email": "manish.choudhary28@example.com",
+      "first_name": "Manish",
+      "last_name": "Choudhary",
+      "role": "patient",
+      "is_active": true,
+      "date_joined": "2023-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "accounts.profile",
+    "pk": 28,
+    "fields": {
+      "user": 28,
+      "phone": "+919876600028",
+      "dob": "1971-10-17",
+      "gender": "male",
+      "address": "Flat 3, Sector 9",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "postal_code": "452001",
+      "country": "India",
+      "blood_group": "B-",
+      "allergies": "Drug Allergy",
+      "medical_conditions": "Asthma"
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 29,
+    "fields": {
+      "password": "pbkdf2_sha256$260000$HQyGxzxfOxv6nLKI8zF$w9Nmz1Rxm1fPY1HzJ2MU7MgKBfTJ1RfF3q9M1wJvXvQ=",
+      "username": "patient14",
+      "email": "pooja.kulkarni29@example.com",
+      "first_name": "Pooja",
+      "last_name": "Kulkarni",
+      "role": "patient",
+      "is_active": true,
+      "date_joined": "2023-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "accounts.profile",
+    "pk": 29,
+    "fields": {
+      "user": 29,
+      "phone": "+919876600029",
+      "dob": "1999-05-14",
+      "gender": "female",
+      "address": "Flat 8, Sector 23",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "postal_code": "110085",
+      "country": "India",
+      "blood_group": "AB+",
+      "allergies": "Dust Allergy",
+      "medical_conditions": "None"
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 30,
+    "fields": {
+      "password": "pbkdf2_sha256$260000$HQyGxzxfOxv6nLKI8zF$w9Nmz1Rxm1fPY1HzJ2MU7MgKBfTJ1RfF3q9M1wJvXvQ=",
+      "username": "patient15",
+      "email": "sandeep.reddy30@example.com",
+      "first_name": "Sandeep",
+      "last_name": "Reddy",
+      "role": "patient",
+      "is_active": true,
+      "date_joined": "2023-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "accounts.profile",
+    "pk": 30,
+    "fields": {
+      "user": 30,
+      "phone": "+919876600030",
+      "dob": "1984-05-03",
+      "gender": "female",
+      "address": "Flat 88, Sector 16",
+      "city": "Surat",
+      "state": "Gujarat",
+      "postal_code": "395007",
+      "country": "India",
+      "blood_group": "A-",
+      "allergies": "Drug Allergy",
+      "medical_conditions": "High Blood Pressure"
+    }
+  }
+]

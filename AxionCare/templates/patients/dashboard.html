@@ -1,0 +1,182 @@
+{% extends 'includes/patient-sidebar.html' %}
+
+{% block page_name1 %}Dashboard{% endblock %}
+{% block page_name2 %}Dashboard{% endblock %}
+
+{% block main %}
+<div class="card shadow-sm border-0">
+    <div class="card-body pt-0">
+
+        <!-- 🔷 TABS -->
+        <nav class="user-tabs mb-4">
+            <ul class="nav nav-tabs nav-tabs-bottom nav-justified">
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="#pat_appointments" data-toggle="tab">
+                        Appointments
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#pat_prescriptions" data-toggle="tab">
+                        Prescriptions
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#pat_medical_records" data-toggle="tab">
+                        Medical Records
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#pat_billing" data-toggle="tab">
+                        Billing
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+
+        <!-- 🔷 TAB CONTENT -->
+        <div class="tab-content pt-0">
+
+            <!-- ================= APPOINTMENTS ================= -->
+            <div id="pat_appointments" class="tab-pane fade show active">
+                <div class="table-responsive">
+                    <table class="table modern-table">
+
+                        <thead>
+                        <tr>
+                            <th>Doctor</th>
+                            <th>Date & Time</th>
+                            <th>Status</th>
+                            <th class="text-right">Actions</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+                        {% for appointment in appointments %}
+                        <tr>
+
+                            <!-- DOCTOR -->
+                            <td>
+                                <div class="doctor-info">
+                                    <img src="{{ appointment.doctor.profile.image }}" class="doctor-avatar">
+
+                                    <div>
+                                        <strong>Dr. {{ appointment.doctor.get_full_name }}</strong>
+                                        <span class="d-block text-muted">
+                                            {{ appointment.doctor.profile.specialization }}
+                                        </span>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <!-- DATE -->
+                            <td>
+                                {{ appointment.appointment_date }}
+                                <span class="time">
+                                    {{ appointment.appointment_time|time:"h:i A" }}
+                                </span>
+                            </td>
+
+                            <!-- STATUS -->
+                            <td>
+                                <span class="status-badge 
+                                    {% if appointment.status == 'confirmed' %}status-success{% endif %}
+                                    {% if appointment.status == 'pending' %}status-warning{% endif %}
+                                    {% if appointment.status == 'cancelled' %}status-danger{% endif %}
+                                    {% if appointment.status == 'completed' %}status-info{% endif %}
+                                ">
+                                    {{ appointment.status|title }}
+                                </span>
+                            </td>
+
+                            <!-- ACTIONS -->
+                            <td class="text-right">
+                                <div class="actions">
+
+                                    {% if appointment.status == 'pending' or appointment.status == 'confirmed' %}
+                                    <form method="post" action="{% url 'patients:appointment-cancel' appointment.pk %}">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-sm btn-outline-danger"
+                                            onclick="return confirm('Cancel this appointment?')">
+                                            Cancel
+                                        </button>
+                                    </form>
+                                    {% endif %}
+
+                                    <a href="{% url 'patients:appointment-detail' appointment.pk %}"
+                                    class="btn btn-sm btn-outline-primary">
+                                        View
+                                    </a>
+
+                                    <a href="{% url 'patients:appointment-print' appointment.pk %}"
+                                    target="_blank"
+                                    class="btn btn-sm btn-primary">
+                                        Print
+                                    </a>
+
+                                </div>
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" class="text-center">No appointments yet</td>
+                        </tr>
+                        {% endfor %}
+                        </tbody>
+
+                    </table>
+                </div>
+            </div>
+
+            <!-- ================= PRESCRIPTIONS ================= -->
+            <div class="tab-pane fade" id="pat_prescriptions">
+                <div class="text-center py-5">
+
+                    <i class="fas fa-file-medical fa-3x text-muted mb-3"></i>
+
+                    <h5>No Prescriptions Yet</h5>
+                    <p class="text-muted">
+                        Your prescriptions will appear here after consultation.
+                    </p>
+
+                </div>
+            </div>
+
+            <!-- ================= MEDICAL RECORDS ================= -->
+            <div class="tab-pane fade" id="pat_medical_records">
+                <div class="text-center py-5">
+
+                    <i class="fas fa-notes-medical fa-3x text-muted mb-3"></i>
+
+                    <h5>No Medical Records</h5>
+                    <p class="text-muted">
+                        Medical history and reports will be shown here.
+                    </p>
+
+                </div>
+            </div>
+
+            <!-- ================= BILLING ================= -->
+            <div class="tab-pane fade" id="pat_billing">
+                <div class="text-center py-5">
+
+                    <i class="fas fa-file-invoice-dollar fa-3x text-muted mb-3"></i>
+
+                    <h5>No Billing History</h5>
+                    <p class="text-muted">
+                        Your payment and billing details will appear here.
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

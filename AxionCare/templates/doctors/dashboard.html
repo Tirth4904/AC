@@ -1,0 +1,263 @@
+{% extends 'includes/doctor-sidebar.html' %}
+{% load static %}
+
+{% block title %}Doctor Dashboard{% endblock %}
+
+{% block main %}
+
+<link rel="stylesheet" href="{% static 'assets/css/doctor-dashboard.css' %}">
+
+<!-- ===== DASHBOARD CARDS ===== -->
+<div class="row dashboard-top">
+  <div class="col-md-12">
+    <div class="card modern-card">
+      <div class="card-body">
+        <div class="row">
+
+          <div class="col-lg-4">
+            <div class="modern-widget border-right-soft">
+              <img src="{% static 'assets/img/icon-01.png' %}" class="widget-icon">
+              <div>
+                <h6>Total Patients</h6>
+                <h3>{{ total_patients }}</h3>
+                <p>Till Today</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="modern-widget border-right-soft">
+              <img src="{% static 'assets/img/icon-02.png' %}" class="widget-icon">
+              <div>
+                <h6>Today Patients</h6>
+                <h3>{{ today_patients }}</h3>
+                <p>{{ today|date:"d M Y" }}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="modern-widget">
+              <img src="{% static 'assets/img/icon-03.png' %}" class="widget-icon">
+              <div>
+                <h6>Total Appointments</h6>
+                <h3>{{ total_appointments }}</h3>
+                <p>Till Today</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== APPOINTMENTS ===== -->
+<div class="row">
+  <div class="col-md-12">
+    <h4 class="section-title">Patient Appointments</h4>
+
+    <ul class="nav nav-tabs custom-tabs">
+      <li class="nav-item">
+        <a class="nav-link active" href="#upcoming-appointments" data-toggle="tab">Upcoming</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#today-appointments" data-toggle="tab">Today</a>
+      </li>
+    </ul>
+
+    <div class="tab-content">
+
+      <!-- Upcoming -->
+      <div class="tab-pane show active" id="upcoming-appointments">
+        <div class="card modern-card table-card">
+          <div class="card-body table-responsive">
+
+            <table class="table custom-table">
+              <thead>
+                <tr>
+                  <th>Patient</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th class="text-center">Amount</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+
+              <tbody>
+              {% for appointment in upcoming_appointments %}
+                <tr>
+                  <td>
+                    <div class="modern-avatar">
+                      <img src="{{ appointment.patient.profile.image }}">
+                      {{ appointment.patient.get_full_name }}
+                    </div>
+                  </td>
+
+                  <td>
+                    {{ appointment.appointment_date }}
+                    <span class="time-text">{{ appointment.appointment_time|time:"h:i A" }}</span>
+                  </td>
+
+                  <td>
+                    <span class="status-badge {{ appointment.status }}">
+                      {{ appointment.status|title }}
+                    </span>
+                  </td>
+
+                  <td class="text-center">
+                    ₹{{ appointment.doctor.profile.price_per_consultation }}
+                  </td>
+
+                  <td>
+                    <div class="modern-actions">
+                      <a href="{% url 'doctors:appointment-detail' appointment.pk %}" class="btn action-btn view">View</a>
+
+                      {% if appointment.status == 'pending' %}
+                      <form method="post" action="{% url 'doctors:appointment-action' appointment.pk 'accept' %}">
+                        {% csrf_token %}
+                        <button class="btn action-btn accept">Accept</button>
+                      </form>
+
+                      <form method="post" action="{% url 'doctors:appointment-action' appointment.pk 'cancel' %}">
+                        {% csrf_token %}
+                        <button class="btn action-btn cancel">Cancel</button>
+                      </form>
+                      {% endif %}
+                    </div>
+                  </td>
+                </tr>
+              {% empty %}
+                <tr><td colspan="5" class="text-center">No upcoming appointments</td></tr>
+              {% endfor %}
+              </tbody>
+
+            </table>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Today -->
+      <div class="tab-pane" id="today-appointments">
+        <div class="card modern-card table-card">
+          <div class="card-body table-responsive">
+
+            <table class="table custom-table">
+              <thead>
+                <tr>
+                  <th>Patient</th>
+                  <th>Time</th>
+                  <th>Status</th>
+                  <th class="text-center">Amount</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+
+              <tbody>
+              {% for appointment in today_appointments %}
+                <tr>
+                  <td>
+                    <div class="modern-avatar">
+                      <img src="{{ appointment.patient.profile.image }}">
+                      {{ appointment.patient.get_full_name }}
+                    </div>
+                  </td>
+
+                  <td class="time-text">
+                    {{ appointment.appointment_time|time:"h:i A" }}
+                  </td>
+
+                  <td>
+                    <span class="status-badge {{ appointment.status }}">
+                      {{ appointment.status|title }}
+                    </span>
+                  </td>
+
+                  <td class="text-center">
+                    ₹{{ appointment.doctor.profile.price_per_consultation }}
+                  </td>
+
+                  <td>
+                    <div class="modern-actions">
+                      <a href="{% url 'doctors:appointment-detail' appointment.pk %}" class="btn action-btn view">View</a>
+
+                      {% if appointment.status == 'pending' %}
+                      <form method="post" action="{% url 'doctors:appointment-action' appointment.pk 'accept' %}">
+                        {% csrf_token %}
+                        <button class="btn action-btn accept">Accept</button>
+                      </form>
+
+                      <form method="post" action="{% url 'doctors:appointment-action' appointment.pk 'cancel' %}">
+                        {% csrf_token %}
+                        <button class="btn action-btn cancel">Cancel</button>
+                      </form>
+                      {% endif %}
+                    </div>
+                  </td>
+                </tr>
+              {% empty %}
+                <tr><td colspan="5" class="text-center">No appointments for today</td></tr>
+              {% endfor %}
+              </tbody>
+
+            </table>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ===== RECENT PRESCRIPTIONS ===== -->
+<div class="row mt-4">
+  <div class="col-md-12">
+    <div class="card modern-card">
+      <div class="card-header">
+        <h4 class="card-title">Recent Prescriptions</h4>
+      </div>
+
+      <div class="card-body table-responsive">
+        <table class="table custom-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Patient</th>
+              <th>Diagnosis</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+          {% for prescription in recent_prescriptions %}
+            <tr>
+              <td>{{ prescription.created_at|date:"d M Y" }}</td>
+
+              <td>
+                <div class="modern-avatar">
+                  <img src="{{ prescription.patient.profile.image }}">
+                  {{ prescription.patient.get_full_name }}
+                </div>
+              </td>
+
+              <td>{{ prescription.diagnosis|truncatechars:50 }}</td>
+
+              <td>
+                <a href="#" class="btn action-btn view">View</a>
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="4" class="text-center">No prescriptions found</td></tr>
+          {% endfor %}
+          </tbody>
+
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

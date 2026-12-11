@@ -1,0 +1,229 @@
+{% extends 'includes/doctor-sidebar.html' %}
+{% load static %}
+{% load doctor_tags %}
+
+{% block title %}My Patients{% endblock %}
+{% block page_name1 %}My Patients{% endblock %}
+{% block page_name2 %}My Patients{% endblock %}
+
+{% block main %}
+<div class="patients-modern">
+
+    <div class="card modern-card">
+        <div class="card-body">
+
+            {% if patients %}
+            <div class="table-responsive">
+                <table class="table modern-table">
+
+                    <thead>
+                        <tr>
+                            <th>Patient</th>
+                            <th>Age</th>
+                            <th>Gender</th>
+                            <th>Blood</th>
+                            <th>Phone</th>
+                            <th>Last Visit</th>
+                            <th>Stats</th>
+                            <th class="text-right">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for patient in patients %}
+                        <tr>
+
+                            <!-- PATIENT -->
+                            <td>
+                                <div class="patient-info-row">
+                                    <img src="{{ patient.profile.image }}" class="patient-avatar">
+
+                                    <div>
+                                        <strong>{{ patient.get_full_name }}</strong>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <!-- AGE -->
+                            <td>
+                                {% if patient.profile.dob %}
+                                    {{ patient.profile.dob|timesince|split:" "|first }} yrs
+                                {% else %}N/A{% endif %}
+                            </td>
+
+                            <td>{{ patient.profile.gender|title|default:"N/A" }}</td>
+                            <td>{{ patient.profile.blood_group|default:"N/A" }}</td>
+                            <td>{{ patient.profile.phone|default:"N/A" }}</td>
+
+                            <!-- LAST VISIT -->
+                            <td>
+                                {% with last_visit=patient.patient_appointments.filter.first %}
+                                    {% if last_visit %}
+                                        {{ last_visit.appointment_date }}
+                                    {% else %}N/A{% endif %}
+                                {% endwith %}
+                            </td>
+
+                            <!-- STATS -->
+                            <td>
+                                {% with stats=patient_stats|get_item:patient.id %}
+                                    <span>Total: {{ stats.total_appointments }}</span><br>
+                                    <small class="text-muted">Completed: {{ stats.completed_appointments }}</small>
+                                {% endwith %}
+                            </td>
+
+                            <!-- ACTIONS -->
+                            <td class="text-right">
+                                <div class="actions">
+
+                                    {% with last_visit=patient.patient_appointments.filter.first %}
+                                        {% if last_visit %}
+                                            <a href="{% url 'doctors:appointment-detail' last_visit.pk %}" 
+                                            class="btn btn-outline-info btn-sm">
+                                                <i class="far fa-eye"></i>
+                                            </a>
+                                        {% else %}
+                                            <span class="btn btn-sm btn-secondary disabled">
+                                                <i class="far fa-eye"></i>
+                                            </span>
+                                        {% endif %}
+                                    {% endwith %}
+
+                                    <a href="{% url 'doctors:appointment-history' patient.id %}"
+                                        class="btn btn-outline-primary btn-sm">
+                                        <i class="fas fa-history"></i>
+                                    </a>
+
+                                </div>
+                            </td>
+
+                        </tr>
+
+                        <!-- MODAL -->
+                        <div class="modal fade" id="patient_details_{{ patient.id }}" tabindex="-1">
+                            <div class="modal-dialog modal-dialog-centered">
+                                <div class="modal-content modern-modal">
+
+                                    <div class="modal-header">
+                                        <h5>Patient Details</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                    </div>
+
+                                    <div class="modal-body">
+
+                                        {% if patient.profile.medical_conditions %}
+                                        <div class="info-block">
+                                            <h6><i class="fas fa-notes-medical"></i> Medical</h6>
+                                            <p>{{ patient.profile.medical_conditions }}</p>
+                                        </div>
+                                        {% endif %}
+
+                                        {% if patient.profile.allergies %}
+                                        <div class="info-block">
+                                            <h6><i class="fas fa-allergies"></i> Allergies</h6>
+                                            <p>{{ patient.profile.allergies }}</p>
+                                        </div>
+                                        {% endif %}
+
+                                        <div class="info-block">
+                                            <h6><i class="fas fa-map-marker-alt"></i> Address</h6>
+                                            <p>
+                                                {{ patient.profile.address|default:"" }}<br>
+                                                {{ patient.profile.city }} {{ patient.profile.state }}<br>
+                                                {{ patient.profile.postal_code }}<br>
+                                                {{ patient.profile.country }}
+                                            </p>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+            {% else %}
+            <div class="empty-box">No patients found</div>
+            {% endif %}
+
+        </div>
+    </div>
+
+</div>
+
+{% block extra_css %}
+<style>
+    /* WRAPPER */
+    .patients-modern {
+        padding: 20px;
+    }
+
+    /* CARD */
+    .modern-card {
+        border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    /* TABLE */
+    .modern-table {
+        border-spacing: 0 10px;
+    }
+
+    .modern-table tbody tr {
+        background: #fff;
+    }
+
+    /* PATIENT */
+    .patient-info-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .patient-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+    }
+
+    /* ACTIONS */
+    .actions {
+        display: flex;
+        gap: 6px;
+        justify-content: flex-end;
+    }
+
+    /* MODAL */
+    .modern-modal {
+        border-radius: 12px;
+    }
+
+    .info-block {
+        margin-bottom: 15px;
+    }
+
+    .info-block h6 {
+        font-size: 14px;
+        margin-bottom: 5px;
+    }
+
+    .info-block i {
+        color: #20c0f3;
+        margin-right: 5px;
+    }
+
+    /* EMPTY */
+    .empty-box {
+        text-align: center;
+        padding: 40px;
+        background: #f8fafc;
+        border-radius: 10px;
+    }
+</style>
+{% endblock %}
+{% endblock %}

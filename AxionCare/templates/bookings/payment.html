@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="content">
+    <div class="container">
+
+        <div class="row justify-content-center align-items-center" style="min-height: 80vh;">
+            <div class="col-md-5">
+
+                <div class="card payment-card border-0 shadow-sm text-center p-4">
+
+                    <!-- ICON -->
+                    <div class="payment-icon mb-3">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+
+                    <!-- TITLE -->
+                    <h3 class="fw-bold mb-2">Complete Your Payment</h3>
+
+                    <!-- SUBTEXT -->
+                    <p class="text-muted mb-3">
+                        Appointment with <strong>Dr. {{ booking.doctor.get_full_name }}</strong>
+                    </p>
+
+                    <!-- AMOUNT -->
+                    <h2 class="payment-amount mb-4">
+                        ₹{{ display_amount }}
+                    </h2>
+
+                    <!-- PAY BUTTON -->
+                    <button id="pay-btn" class="btn payment-btn w-100 mb-3">
+                        Pay Now
+                    </button>
+
+                    <!-- CANCEL -->
+                    <a href="{% url 'bookings:booking-list' %}" class="btn btn-light btn-sm">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Razorpay -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    var options = {
+        "key": "{{ razorpay_key }}",
+        "amount": "{{ razorpay_amount }}",
+        "currency": "INR",
+        "order_id": "{{ order_id }}",
+
+        "handler": function (response) {
+            window.location.href = "/bookings/payment/success/{{ booking.id }}/";
+        }
+    };
+
+    var rzp = new Razorpay(options);
+
+    document.getElementById('pay-btn').addEventListener("click", function(e) {
+        rzp.open();
+        e.preventDefault();
+    });
+
+});
+</script>
+
+{% endblock %}

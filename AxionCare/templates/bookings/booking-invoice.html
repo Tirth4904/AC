@@ -1,0 +1,213 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Invoice{% endblock %}
+
+{% block content %}
+<div class="content invoice-page">
+    <div class="container-fluid">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+
+                <div class="invoice-card">
+
+                    <!-- HEADER -->
+                    <div class="invoice-header d-flex justify-content-between align-items-center">
+                        <div class="invoice-brand">
+                            <img src="{% static 'assets/img/logo2.svg' %}" alt="logo">
+                        </div>
+                        <div class="invoice-meta text-end">
+                            <p><strong>Order:</strong> #{{ booking.id }}</p>
+                            <p><strong>Issued:</strong> {{ issued_date }}</p>
+                        </div>
+                    </div>
+
+                    <!-- FROM / TO -->
+                    <div class="invoice-section">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="invoice-box">
+                                    <h6>Invoice From</h6>
+                                    <p>
+                                        Dr. {{ booking.doctor.get_full_name }} <br>
+                                        {% if booking.doctor.profile.address %}
+                                            {{ booking.doctor.profile.address }}<br>
+                                        {% endif %}
+                                        {{ booking.doctor.profile.city }}{% if booking.doctor.profile.state %}, {{ booking.doctor.profile.state }}{% endif %}<br>
+                                        {{ booking.doctor.profile.country }}
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="col-md-6 text-md-end">
+                                <div class="invoice-box">
+                                    <h6>Invoice To</h6>
+                                    <p>
+                                        {{ booking.patient.get_full_name }} <br>
+                                        {% if booking.patient.profile.address %}
+                                            {{ booking.patient.profile.address }}<br>
+                                        {% endif %}
+                                        {{ booking.patient.profile.city }}{% if booking.patient.profile.state %}, {{ booking.patient.profile.state }}{% endif %}<br>
+                                        {{ booking.patient.profile.country }}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TABLE -->
+                    <div class="invoice-section">
+                        <div class="table-responsive">
+                            <table class="table modern-invoice-table">
+                                <thead>
+                                    <tr>
+                                        <th>Description</th>
+                                        <th class="text-center">Date</th>
+                                        <th class="text-center">Time</th>
+                                        <th class="text-end">Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Consultation Fee</td>
+                                        <td class="text-center">{{ booking.appointment_date }}</td>
+                                        <td class="text-center">{{ booking.appointment_time|time:"h:i A" }}</td>
+                                        <td class="text-end fw-semibold">₹{{ booking.doctor.profile.price_per_consultation }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- TOTAL -->
+                        <div class="invoice-total text-end">
+                            <h5>Total: <span>₹{{ total }}</span></h5>
+                        </div>
+                    </div>
+
+                    <!-- STATUS -->
+                    <div class="invoice-section">
+                        <h6>Booking Information</h6>
+                        <p>
+                            Status:
+                            <span class="status-badge
+                                {% if booking.status == 'confirmed' %}status-success{% endif %}
+                                {% if booking.status == 'pending' %}status-warning{% endif %}
+                                {% if booking.status == 'cancelled' %}status-danger{% endif %}
+                                {% if booking.status == 'completed' %}status-info{% endif %}">
+                                {{ booking.status|title }}
+                            </span>
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block extra_css %}
+<style>
+
+/* ===== PAGE ===== */
+.invoice-page {
+    padding: 60px 0;
+    background: #f4f6f9;
+}
+
+/* ===== CARD ===== */
+.invoice-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 35px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+/* ===== HEADER ===== */
+.invoice-header {
+    border-bottom: 1px solid #eee;
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+}
+
+.invoice-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.invoice-brand img {
+    height: 40px;
+}
+
+.invoice-brand h5 {
+    margin: 0;
+    font-weight: 600;
+}
+
+/* ===== SECTIONS ===== */
+.invoice-section {
+    margin-bottom: 25px;
+}
+
+.invoice-box h6 {
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.invoice-box p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ===== TABLE ===== */
+.modern-invoice-table {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.modern-invoice-table thead {
+    background: #f8fafc;
+}
+
+.modern-invoice-table th {
+    font-size: 13px;
+    color: #555;
+    padding: 12px;
+}
+
+.modern-invoice-table td {
+    padding: 14px;
+    vertical-align: middle;
+}
+
+/* ===== TOTAL ===== */
+.invoice-total {
+    margin-top: 20px;
+}
+
+.invoice-total h5 {
+    font-weight: 600;
+}
+
+.invoice-total span {
+    color: #20c0f3;
+}
+
+/* ===== STATUS ===== */
+.status-badge {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.status-success { background: #d1fae5; color: #065f46; }
+.status-warning { background: #fef3c7; color: #92400e; }
+.status-danger { background: #fee2e2; color: #991b1b; }
+.status-info { background: #e0f2fe; color: #075985; }
+
+</style>
+{% endblock %}
+
+{% endblock %}

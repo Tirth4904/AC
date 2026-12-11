@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Appointment Details{% endblock %}
+
+{% block content %}
+<div class="content">
+  <div class="container">
+
+    <div class="card modern-appointment-card">
+      <div class="card-body">
+
+        <!-- DOCTOR INFO -->
+        <div class="doctor-section">
+          <img src="{{ appointment.doctor.profile.image }}" class="doctor-avatar-lg">
+
+          <div>
+            <h4>
+              <a href="{% url 'doctors:doctor-profile' appointment.doctor.username %}">
+                Dr. {{ appointment.doctor.get_full_name }}
+              </a>
+            </h4>
+
+            <p class="doctor-location">
+              <i class="fas fa-map-marker-alt"></i>
+              {{ appointment.doctor.profile.city }}, {{ appointment.doctor.profile.state }}
+            </p>
+          </div>
+        </div>
+
+        <!-- DETAILS -->
+        <div class="appointment-details">
+
+          <div class="detail-box">
+            <span>Date</span>
+            <strong>{{ appointment.appointment_date }}</strong>
+          </div>
+
+          <div class="detail-box">
+            <span>Time</span>
+            <strong>{{ appointment.appointment_time|time:"h:i A" }}</strong>
+          </div>
+
+          <div class="detail-box">
+            <span>Consultation Fee</span>
+            <strong>₹{{ appointment.doctor.profile.price_per_consultation }}</strong>
+          </div>
+
+          <div class="detail-box">
+            <span>Status</span>
+            <span class="status-badge 
+              {% if appointment.status == 'confirmed' %}status-success{% endif %}
+              {% if appointment.status == 'pending' %}status-warning{% endif %}
+              {% if appointment.status == 'cancelled' %}status-danger{% endif %}
+              {% if appointment.status == 'completed' %}status-info{% endif %}
+            ">
+              {{ appointment.status|title }}
+            </span>
+          </div>
+
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="appointment-actions">
+
+          {% if appointment.status == 'pending' or appointment.status == 'confirmed' %}
+          <form method="post" action="{% url 'patients:appointment-cancel' appointment.pk %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline-danger"
+              onclick="return confirm('Are you sure you want to cancel this appointment?');">
+              Cancel Appointment
+            </button>
+          </form>
+          {% endif %}
+
+          <a href="{% url 'patients:appointment-print' appointment.pk %}" target="_blank"
+             class="btn btn-primary">
+            Print Details
+          </a>
+
+        </div>
+
+        <!-- REVIEW SECTION -->
+        {% if appointment.status == 'completed' and not appointment.review %}
+        <div class="review-box">
+          <h5>Rate Your Experience</h5>
+          <p>Share your experience with Dr. {{ appointment.doctor.get_full_name }}</p>
+
+          <a href="{% url 'patients:add-review' appointment.id %}" class="btn btn-primary">
+            Write a Review
+          </a>
+        </div>
+        {% endif %}
+
+        {% if appointment.review %}
+        <div class="review-box">
+
+          <h5>Your Review</h5>
+
+          <div class="rating">
+            {% for i in "12345"|make_list %}
+            <i class="fas fa-star {% if forloop.counter <= appointment.review.rating %}filled{% endif %}"></i>
+            {% endfor %}
+          </div>
+
+          <p class="review-text">{{ appointment.review.review }}</p>
+          <p class="review-date">
+            Reviewed on {{ appointment.review.created_at|date }}
+          </p>
+
+        </div>
+        {% endif %}
+
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
